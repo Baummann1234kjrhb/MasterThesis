@@ -1,0 +1,28 @@
+[0] Config.pm:307> INFO - This is Biber 2.19
+[1] Config.pm:310> INFO - Logfile is 'expose-template.blg'
+[143] biber:340> INFO - === Sat Dec  5, 2026, 23:27:17
+[173] Biber.pm:419> INFO - Reading 'expose-template.bcf'
+[269] Biber.pm:979> INFO - Found 16 citekeys in bib section 0
+[284] Biber.pm:4419> INFO - Processing section 0
+[306] Biber.pm:4610> INFO - Looking for bibtex file 'ausgangsliteratur.bib' for section 0
+[312] bibtex.pm:1713> INFO - LaTeX decoding ...
+[337] bibtex.pm:1519> INFO - Found BibTeX data source 'ausgangsliteratur.bib'
+[538] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'variable = shifted' with 'variable = non-ignorable'
+[538] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[538] Biber.pm:4239> INFO - Sorting list 'nyt/global//global/global' of type 'entry' with template 'nyt' and locale 'de-DE'
+[538] Biber.pm:4245> INFO - No sort tailoring available for locale 'de-DE'
+[569] bbl.pm:660> INFO - Writing 'expose-template.bbl' with encoding 'UTF-8'
+[581] bbl.pm:763> INFO - Output to expose-template.bbl
+[582] Biber.pm:131> WARN - Duplicate entry key: 'mell2011cloud' in file 'ausgangsliteratur.bib', skipping ...
+[582] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 3, warning: possible runaway string started at line 1
+[582] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 66, warning: possible runaway string started at line 64
+[582] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 88, warning: possible runaway string started at line 86
+[582] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 106, warning: possible runaway string started at line 104
+[582] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 132, warning: possible runaway string started at line 130
+[583] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 206, warning: possible runaway string started at line 204
+[583] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 227, warning: possible runaway string started at line 225
+[583] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 257, warning: possible runaway string started at line 255
+[583] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 283, warning: possible runaway string started at line 281
+[583] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 353, warning: possible runaway string started at line 351
+[583] Biber.pm:131> WARN - BibTeX subsystem: /tmp/biber_tmp__vXl/ab09835afddd99c94491b59277ffae82_130756.utf8, line 387, warning: possible runaway string started at line 385
+[583] Biber.pm:133> INFO - WARNINGS: 12

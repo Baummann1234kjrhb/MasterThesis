@@ -1,0 +1,412 @@
+%!TEX encoding = UTF-8 Unicode
+\documentclass[12pt]{article} % 12pt-article hier, aber Abschlussarbeit dann 12pt-book
+\usepackage[utf8]{inputenc}   %empfohlene Zeichenkodierung UTF-8
+\usepackage[T1]{fontenc}      %empfohlene Fontkodierung
+\usepackage{lmodern}          %besserer Font
+\usepackage{microtype}        %bessere Zeichenabstände
+\usepackage[german]{babel}    %deutsch
+\usepackage{csquotes}
+\usepackage{comment}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\usepackage[
+  backend=biber,
+  style=authoryear,
+  sorting=nyt,
+  maxbibnames=99
+]{biblatex}
+
+\addbibresource{ausgangsliteratur.bib}
+
+
+\usepackage[a4paper,margin=2.5cm]{geometry} %Seitenmaße
+\parskip.5\baselineskip
+
+
+\begin{document}
+
+%% Titelabschnitt
+\begin{center}
+   \parskip1\baselineskip
+   
+   Exposé zur Abschlussarbeit am LG Kooperative Systeme der FernUniversität in Hagen
+   
+   ~
+   
+   {\LARGE\bfseries
+      Konzeption und prototypische Umsetzung eines automatisierten Lifecycle-Managements für VM-Images in plattformübergreifenden Umgebungen}
+      
+
+   \large
+         Luisa Seil
+
+         q1099620
+
+         Luisa.seil@gmx.de
+
+      Praktische Informatik M. Sc. 
+   
+   
+      01.12.2026 bis 31.05.2027
+
+         Betreuer: Herr Prof. Dr. Icking und Frau Dr. Ma
+
+   
+%}
+\end{center}
+
+\begin{comment}
+      Titel: Konzeption und prototypische Umsetzung eines automatisierten VM-Image-Lifecycle-Managements für OpenStack-basierte Cloud-Umgebungen
+q1099620
+   Betreuer: Herr Prof. Dr. Icking und Frau Dr. Ma
+      Luisa Seil
+
+
+\end{comment}
+
+%% Text
+\section{Problemstellung}
+
+\subsection{Motivation}
+\begin{comment}
+\begin{itemize}
+\item Was ist das Problem, dass in der Arbeit gelöst werden soll?
+\item Warum ist dies ein relevantes Problem für die Informatik (Motivation)?
+\end{itemize}
+
+
+Cloud Computing ermöglicht den bedarfsgerechten Zugriff auf gemeinsam genutzte IT-Ressourcen sowie deren flexible, skalierbare und weitgehend automatisierte Bereitstellung. Unterschiedliche Cloud-Modelle adressieren verschiedene Anwendungsfälle und Anforderungen \parencite{mell2011cloud,cncf_cloud_native_2024}. Cloud Computing ist damit zu einer zentralen Technologie für die digitale Bereitstellung von IT-Ressourcen geworden. Zugleich können Marktkonzentration, eingeschränkte Interoperabilität und komplexe Migrationsprozesse Abhängigkeiten von einzelnen Cloud-Anbietern verstärken \parencite{oecdCloudCompetition2025}.
+\end{comment}
+
+\begin{comment}
+\textcolor{red}{ Open-Source-Technologien können dazu beitragen, solche Abhängigkeiten zu reduzieren und die Kontrolle über digitale Infrastrukturen zu erhöhen. Die Europäische Kommission hebt Open Source insbesondere im Zusammenhang mit technologischer Souveränität, Interoperabilität und der Verringerung des Vendor-Lock-in-Risikos hervor \parencite{euOpenSourceStrategy2026}. }
+\end{comment}
+
+Cloud Computing bietet Unternehmen verschiedene Vorteile, darunter die bedarfsgerechte Skalierung von IT-Ressourcen, eine hohe Flexibilität sowie die Möglichkeit einer weitgehend automatisierten Bereitstellung \parencite{mell2011cloud}. Darüber hinaus können nutzungsabhängige Abrechnungsmodelle und ein geringerer Bedarf an eigener Hardware die anfänglichen Infrastrukturinvestitionen reduzieren und wirtschaftliche Vorteile ermöglichen \parencite{oecdCloud2014}. Insbesondere für große Unternehmen mit komplexen IT-Landschaften und wechselnden Ressourcenanforderungen bietet Cloud Computing damit Möglichkeiten zur flexibleren Bereitstellung und Verwaltung von IT-Ressourcen \parencite{euCloudStrategy2019}.
+
+Eine zentrale Rolle bei der Bereitstellung von IT-Infrastrukturen in Cloud-Umgebungen spielen virtuelle Maschinen. Durch die Abstraktion physischer Hardware ermöglichen sie die Ausführung vollständiger Betriebssystem- und Anwendungsumgebungen auf virtualisierten Ressourcen. Dadurch können Serverumgebungen flexibel bereitgestellt und unterschiedliche Betriebssysteme und Anwendungen auf einer gemeinsamen physischen Infrastruktur betrieben werden \parencite{souppaya2011virtualization}.
+
+Betriebssystem-Images bilden eine zentrale Grundlage für die automatisierte Bereitstellung virtueller Maschinen. Da sich die in einem Image enthaltenen Betriebssystemversionen, Sicherheitsupdates, Treiber, Agenten und weiteren Softwarekomponenten im Laufe der Zeit ändern, müssen Images regelmäßig aktualisiert oder neu erstellt werden \parencite{hashicorp2025imagemanagement}. Damit entsteht die Herausforderung, nicht nur die Erstellung und Bereitstellung, sondern den gesamten Lebenszyklus der Images kontrolliert zu verwalten. Dazu gehören insbesondere die reproduzierbare Erstellung, Versionierung, automatisierte Validierung und Freigabe sowie die regelmäßige Aktualisierung und Außerbetriebnahme veralteter Images. Standardisierte und wiederholbare Entwicklungs-, Prüf- und Freigabeprozesse können dazu beitragen, Sicherheitsanforderungen in den Lebenszyklus zu integrieren und die Nachvollziehbarkeit der durchgeführten Schritte zu verbessern \parencite{nist2022ssdf}.
+
+Grundsätzlich können einzelne Schritte dieses Prozesses manuell durchgeführt werden. Jedoch steigt mit zunehmender Anzahl an Betriebssystemen, Versionen und Image-Varianten der administrative Aufwand und die Risiken für Konsistenz, Reproduzierbarkeit und Nachvollziehbarkeit. Eine Automatisierung des Image-Lifecycle-Prozesses könnte diese Risiken reduzieren. Insbesondere in regulierten Unternehmensumgebungen sind dokumentierte und nachvollziehbare Abläufe wichtig. In Unternehmensumgebungen ist daher relevant, wie sich Image-Prozesse über unterschiedliche Virtualisierungs- und Cloud-Plattformen hinweg standardisieren und automatisieren lassen.
+\begin{comment}
+\textcolor{blue}{bei opensource cloud muss man die automatisierungen selbst machen, mit azure stellt sich die herausforderung wie man sie in azure macht und wie prozesse für große unternehmen gestaltet werden können. -> chat fragen wie man das noch begründen kann}
+\end{comment}
+
+Cloud- und Virtualisierungsplattformen stellen jeweils eigene Funktionen für Erstellung, Speicherung und Bereitstellung von VM-Images bereit. Die Herausforderung besteht darin, plattformspezifische Funktionen und übergreifende Automatisierung zu einem konsistenten Prozess zu verbinden und dabei die unterschiedlichen Anforderungen und Eigenheiten der Plattformen zu berücksichtigen.
+\begin{comment}
+\textcolor{blue}{die phasen werden in diesem abschnitt erneut genannt. die herausforderung heruasarbeiten, welche technolgien oder ansätze macht man mit azure wie geht das mit multi cloud ansätzen einher...}
+\end{comment}
+
+Aus der Problemstellung ergibt sich folgende Forschungsfrage:
+
+Wie lässt sich ein automatisierter Lifecycle-Prozess für VM-Images konzipieren?\
+
+\begin{comment}
+      
+, der reproduzierbare Builds, nachvollziehbare Versionierung, automatisierte Validierung und eine kontrollierte Freigabe sowie Außerbetriebnahme unterstützt, und wie lässt sich der Ansatz anhand eines Proof of Concept evaluieren?
+\end{comment}
+
+Ergänzend werden folgende Teilfragen betrachtet:
+
+\begin{itemize}
+\item Welche Phasen und Anforderungen umfasst ein durchgängiger VM-Image-Lifecycle?
+\item Welche Teile des Lifecycle-Konzepts lassen sich plattformübergreifend für VMware- und Azure-Umgebungen beschreiben, und wo sind plattformspezifische Anpassungen erforderlich?
+\item Wie können die Phasen für Azure umgesetzt werden, und welche nativen oder übergreifenden Werkzeuge eignen sich dafür?
+
+\end{itemize}
+\begin{comment}
+      \item Welche funktionalen, nicht-funktionalen und technischen Anforderungen bestehen an einen durchgängigen VM-Image-Lifecycle?
+\end{comment}
+
+
+
+
+
+
+\subsection{Aufgabenstellung}
+\begin{comment}
+
+\begin{itemize}
+\item Was ist die konkrete Aufgabenstellung, das Ziel der Arbeit?
+\end{itemize}
+
+
+\end{comment}
+
+
+
+Ziel der Arbeit ist die Konzeption eines möglichst plattformübergreifenden Ansatzes für das automatisierte Lifecycle-Management von VM-Images. Dazu werden zunächst bestehende Ansätze und Anforderungen an die Erstellung, Prüfung, Versionierung, Bereitstellung, Aktualisierung und Außerbetriebnahme von Images untersucht. Auf dieser Grundlage wird ein Lifecycle-Konzept entwickelt, das gemeinsame Prozessphasen beschreibt und zugleich plattformspezifische Ausprägungen berücksichtigt.
+
+Das Konzept wird für VMware- und Azure-Umgebungen betrachtet, wobei Azure den Schwerpunkt der technischen Untersuchung und prototypischen Umsetzung bildet. Dabei werden geeignete native und übergreifende Werkzeuge sowie mögliche Automatisierungswege bewertet. Der Prototyp demonstriert ausgewählte, im Projektverlauf priorisierte Bestandteile des Lifecycle. Die Evaluation betrachtet sowohl das Konzept als auch die implementierten Funktionen; abschließend werden Grenzen und Übertragbarkeit auf weitere Umgebungen eingeordnet.
+
+
+
+
+
+\subsection{Intendierte Ergebnisse}
+\begin{comment}
+
+\begin{itemize}
+\item Was sind die intendierten Ergebnisse der Arbeit, die mit geeigneten Methoden
+der Informatik erzielt werden sollen, und die das Problem lösen?
+(z.\,B. Anforderungsdefinition, Spezifikation, Architektur, Algorithmen, Prototyp, Methode etc.)
+\end{itemize}
+\end{comment}
+
+
+Die intendierten Ergebnisse umfassen einen Anforderungskatalog sowie ein durchgängiges Konzept für das automatisierte VM-Image-Lifecycle-Management. Ergänzend wird ein Proof of Concept erstellt, der ausgewählte und im Projektverlauf als umsetzbar priorisierte Funktionen des Konzepts demonstriert. 
+
+\section{Aktueller Stand der Technik}
+
+\begin{comment}
+
+\begin{itemize}
+\item Was gibt es an existierenden Lösungen/Ansätzen?
+\item Welche Defizite haben diese, d.\,h., warum sind die nicht ausreichend
+      zur Lösung des Problems?
+\end{itemize}
+\end{comment}
+
+Für die Erstellung und Verwaltung von VM-Images existieren verschiedene plattformspezifische Dienste und übergreifende Werkzeuge, die einzelne Phasen des Image-Lifecycles in Azure abdecken. Im Azure-Schwerpunkt werden unter anderem Packer und Azure Image Builder für den Build sowie Azure Compute Gallery für Versionierung und Verteilung betrachtet. 
+
+\begin{comment}
+Innerhalb von OpenStack übernimmt Glance die zentrale Speicherung und Verwaltung von VM-Images. Der Dienst ermöglicht das Registrieren, Auffinden und Abrufen von Images und stellt eine REST-API zur Verwaltung von Images und ihren Metadaten bereit \cite{openstackGlance,openstackGlanceAPI}. Über benutzerdefinierte Image Properties können zusätzliche Informationen, beispielsweise eine Image-Version, eine Build-ID oder ein fachlicher Lifecycle-Status, hinterlegt werden \cite{openstackImageProperties}. Glance ist jedoch in erster Linie ein Image Repository. Die reproduzierbare Erstellung und Konfiguration eines Images, dessen automatisierte Validierung sowie Inbetrieb- und Außerbetriebnahmeprozesse werden nicht vollständig durch Glance umgesetzt.
+\end{comment}
+
+Die für einen vollständigen Image-Lifecycle erforderlichen Funktionen verteilen sich typischerweise auf mehrere Dienste und Werkzeuge. Für die reproduzierbare Erstellung können beispielsweise Werkzeuge wie HashiCorp Packer eingesetzt werden, das Image-Definitionen beschreibt und Builds für unterschiedliche Zielplattformen unterstützt \parencite{hashicorpPacker}. Im Azure-Kontext kann dieser Ansatz mit nativen Build-Möglichkeiten, insbesondere Azure Image Builder, verglichen werden \parencite{microsoft2026imagebuilder}. Für die anschließende Verwaltung, Versionierung und Verteilung der erstellten Images kann Azure Compute Gallery als Azure-nativ Lösung betrachtet werden. Der Dienst ermöglicht die zentrale Organisation von VM-Images sowie deren Bereitstellung und Replikation über verschiedene Azure-Regionen hinweg \parencite{microsoft2025computegallery}. Die Arbeit betrachtet außerdem, wie Tests, Freigaben, Ablage und Bereitstellung in Azure-Umgebungen unterstützt und automatisiert werden können. Dabei werden vorallem Azure DevOps, eine Reihe von Entwicklungstools, als auch Azure Pipelines verwendet und bei Bedarf mit weitren Tools oder externen Diensten kombiniert \parencite{microsoft2026devops,microsoft2026pipelines}.
+
+Konfigurationsmanagement- und Orchestrierungswerkzeuge wie Ansible sowie CI/CD-Systeme können zur Automatisierung von Konfiguration, Tests und Prozessübergängen eingesetzt werden. Jenkins Pipeline ermöglicht beispielsweise, Build-, Test- und Bereitstellungsschritte als versionierbare Pipeline-as-Code zu definieren \parencite{jenkins_pipeline}. Welche Aufgaben durch plattformspezifische Dienste und welche durch übergreifende Werkzeuge abgebildet werden, ist Gegenstand der Technologieanalyse.
+
+
+\begin{comment}
+      
+Git könnte dabei als Versionsverwaltung für Packer-Templates, Ansible-Playbooks und Pipeline-Definitionen dienen.
+\end{comment}
+
+\section{Aktueller Stand der Forschung}
+
+
+Ein bestehender Ansatz für ein durchgängiges Image-Lifecycle-Management wird von HashiCorp beschrieben. Dabei wird der Image-Lifecycle in die übergeordneten Phasen Build, Deploy und Manage gegliedert. Der Ansatz umfasst die standardisierte und reproduzierbare Erstellung von Golden Images, die zentrale Verwaltung und Versionierung der erzeugten Artefakte, deren Validierung und Freigabe sowie kontinuierliche Aktualisierungen und die kontrollierte Außerbetriebnahme veralteter oder unsicherer Image-Versionen. Der Ansatz verbindet hierzu insbesondere Packer und HCP Packer mit Terraform und zeigt damit, dass ein vollständiges Image-Lifecycle-Management aus mehreren miteinander integrierten Funktionen und Werkzeugen besteht. Der Ansatz stellt eine herstellerspezifische Referenzarchitektur dar und wird in der Arbeit als Praxisbeispiel eingeordnet \parencite{hashicorp2025imagemanagement}.
+
+Ein weiterer Ansatz wird von Kouakou et al. vorgestellt. Die Autoren entwickeln eine End-to-End-Pipeline zur Automatisierung des Image-Lifecycles im Bereich High-Performance Computing (HPC). Dabei werden Ansible und GitLab CI/CD eingesetzt, um Image-Erstellung, Konfiguration, Deployment und automatisierte Validierung miteinander zu verknüpfen. Der Prozess umfasst neun Phasen, die von der Erstellung einer HPC-Umgebung und des Images, über das Deployment bis hin zu anschließenden Health Checks und Regressionstests zur Validierung. Erst nach erfolgreicher Validierung wird ein Image als produktionsbereit eingestuft. Der Ansatz zeigt damit, wie mehrere spezialisierte Automatisierungswerkzeuge in einen durchgängigen Image-Lifecycle integriert werden können \parencite{kouakou2026hpcm}. Da der Ansatz auf dem HPE Cray EX System mit High Performance Cluster Manager (HPCM) und der Provisionierung von HPC-Compute-Nodes zugeschnitten ist, kann er nicht unverändert auf Cloud-Umgebungen übertragen werden. Er stellt jedoch einen relevanten Referenzansatz für die CI/CD-basierte Integration dar.
+
+Zusammenfassend existieren Lösungen für wesentliche Teilbereiche des VM-Image-Lifecycles. Die zentrale Herausforderung besteht in ihrer Integration zu einem durchgängigen und nachvollziehbaren Prozess, der gemeinsame Anforderungen und plattformspezifische Abläufe berücksichtigt. Die Technologieanalyse wird daher auf Microsoft Azure ausgerichtet, da auch die prototypische Umsetzung auf dieser Plattform erfolgt. Dabei wird berücksichtigt, dass bestehende On-Premises-Prozesse angepasst oder neu gestaltet werden müssen, um cloudbasierte Prozesse und Technologien in die vorhandenen Abläufe zu integrieren.
+
+\begin{comment}
+Mit Harvester existiert eine Kubernetes-basierte Open-Source-HCI-Plattform, die umfangreiche Funktionen für den Lifecycle virtueller Maschinen bereitstellt. Dazu gehören unter anderem das Erstellen, Bearbeiten, Klonen und Löschen von VMs sowie Live-Migration, Snapshots, Backup und Wiederherstellung. Der Schwerpunkt liegt damit insbesondere auf dem operativen Lifecycle von VM-Instanzen und weniger auf einem durchgängigen Build-, Versions-, Freigabe- und Retirement-Prozess für Golden Images \parencite{harvester_overview}.
+
+OpenShift Virtualization bietet darüber hinaus weitergehende Funktionen für die Arbeit mit VM-Images. Die Plattform unterstützt Golden Images und Boot Sources sowie den Import, Upload und das Klonen von Images. Boot Sources können außerdem automatisch aktualisiert und ihr Status überwacht werden. Damit werden bereits wesentliche Teile eines Image-Lifecycles adressiert \parencite{redhat_boot_sources,redhat_managing_boot_sources}. Ein vollständiger organisationsspezifischer Lifecycle mit eigener Versionierung, Validierungsregeln, Freigabestatus, Traceability sowie Deprecation und Retirement muss dennoch anhand der jeweiligen Anforderungen definiert und mit vorhandenen Automatisierungsmechanismen verbunden werden.
+
+In einer OpenStack-Umgebung übernimmt der Image Service Glance die zentrale Verwaltung von VM-Images. Der Dienst ermöglicht das Registrieren, Speichern, Auffinden und Abrufen von Images und stellt eine REST-API zur Verwaltung der Images und ihrer Metadaten zur Verfügung. Über zusätzliche Image Properties können eigene Informationen hinterlegt werden \parencite{openstack_glance_docs,openstack_image_api}. Inhaltliche Änderungen eines Images führen grundsätzlich zu einem neuen Image-Artefakt, während Metadaten separat verwaltet werden können. Glance verfügt zudem über technische Statuswerte für Images. Diese beschreiben primär den Zustand eines Image-Objekts und stellen nicht automatisch einen fachlichen Freigabeprozess mit Zuständen wie \emph{Testing}, \emph{Validated}, \emph{Production}, \emph{Deprecated} oder \emph{Retired} dar \parencite{openstack_image_api,openstack_manage_images}.
+
+Für die automatisierte Erstellung von Images kann HashiCorp Packer eingesetzt werden. Packer ermöglicht es, Machine Images für unterschiedliche Zielplattformen aus versionierbaren Templates zu erzeugen und unterstützt damit den Ansatz \emph{Image as Code}. Golden Images stellen einen typischen Einsatzbereich dar \parencite{hashicorp_packer_docs,hashicorp_packer_intro}. Packer adressiert jedoch vor allem die Build-Phase des Image-Lifecycles. Weiterführende Aspekte wie die automatisierte Validierung, die fachliche Freigabe, die Ablösung einer Vorgängerversion oder das Retirement älterer Versionen müssen durch zusätzliche Prozesse und Werkzeuge umgesetzt werden.
+
+Ergänzend können weitere Automatisierungswerkzeuge zur Umsetzung eingesetzt werden. Ansible kann beispielsweise zur Konfiguration, Validierung und Orchestrierung von Images verwendet werden.\parencite{ansible_openstack_collection, ansible_openstack_image,ansible_openstack_server} CI/CD-Systeme können dabei die automatisierte Steuerung der einzelnen Prozessschritte übernehmen\parencite{gitlab_pipelines}, während Git der Versionierung von Packer-Templates und Skripten dient.
+
+Zusammenfassend existieren bereits Lösungen für wesentliche Teilbereiche des VM-Image-Lifecycles. Die zentrale Herausforderung besteht weniger im Fehlen einzelner technischer Funktionen als in deren Integration zu einem durchgängigen und nachvollziehbaren Prozess. Insbesondere die Verbindung der Teillösungen zu einem End-to-End Prozess in einer OpenStack-basierten Umgebung stellt einen geeigneten Ansatzpunkt für die vorliegende Arbeit dar. Die genannten Technologien werden im Rahmen weiterer Literaturrecherchen ergänzend untersucht. 
+
+\end{comment}
+
+
+
+
+\section{Lösungsidee}
+
+
+Die Lösungsidee besteht darin, zunächst einen plattformübergreifenden VM-Image-Lifecycle zu modellieren, der in Umgebungen mit mehreren Plattformen anwendbar ist, und dessen konkrete Umsetzung für Azure zu untersuchen. Für Azure werden native Dienste und übergreifende Werkzeuge hinsichtlich ihrer Eignung verglichen. Ausgewählte Komponenten und Phasen werden anschließend prototypisch zu einem durchgängigen Ablauf integriert.
+
+
+\subsection{Vorgehen}
+
+Die Arbeit orientiert sich an der Design Science Research Methodology (DSRM), bei der ein Artefakt entwickelt, demonstriert und evaluiert wird. Der Forschungsprozess umfasst Problemidentifikation, Definition der Lösungsziele, Design und Entwicklung, Demonstration, Evaluation sowie Kommunikation der Ergebnisse \parencite{hevner2004design,peffers2007dsrm}. Die Entwicklungs- und Evaluationsschritte werden in zwei aufeinander aufbauenden Zyklen durchgeführt.
+
+Im ersten Zyklus werden durch eine Literatur- und Technologieanalyse bestehende Ansätze anhand funktionaler, nicht-funktionaler und technischer Kriterien verglichen. Dabei wird untersucht, welche Lifecycle-Phasen und Verfahren sich für VMware- und Azure-Umgebungen gemeinsam beschreiben lassen und an welchen Stellen plattformspezifische Anpassungen erforderlich sind. Daraus werden Anforderungen abgeleitet und ein initiales, plattformübergreifendes Konzept entwickelt, dessen technische Konkretisierung auf Azure ausgerichtet ist. Es umfasst die Phasen Image Build, Testing und Validierung, Versionierung und Verteilung, VM-Deployment sowie Aktualisierung und Außerbetriebnahme.
+
+Für den Image Build werden plattformübergreifende Ansätze wie Packer und native Möglichkeiten wie Azure VM Image Builder betrachtet. Für Testing und Validierung wird eine Strategie erarbeitet, die gemeinsame Qualitätsprüfungen von Azure-spezifischen Prüfungen abgrenzt. Für Versionierung und Verteilung wird insbesondere die Azure Compute Gallery im Hinblick auf Image-Versionen, Umgebungen und Regionen untersucht. Beim automatisierten VM-Deployment werden Infrastructure-as-Code-Ansätze, etwa mit Bicep oder Terraform, sowie Identitäten und nachgelagerte Konfigurationsschritte berücksichtigt. Das Lifecycle-Konzept umfasst außerdem den Umgang mit aktualisierten Image-Versionen sowie die Ablösung und Außerbetriebnahme älterer Versionen. Das resultierende Konzept und die Abläufe werden grafisch modelliert und mit Blick auf die technischen sowie organisatorischen Rahmenbedingungen geprüft.
+
+Im zweiten Zyklus wird der Umfang des Proof of Concept anhand der fachlichen Priorität, der technischen Machbarkeit sowie der verfügbaren Infrastruktur und Bearbeitungszeit festgelegt. Ausgewählte Funktionen werden prototypisch implementiert und durch Tests anhand definierter Kriterien überprüft. Die dabei gewonnenen Erkenntnisse fließen in die abschließende Überarbeitung und Bewertung des Gesamtkonzepts ein. Dadurch kann ein vollständiger Lifecycle konzeptionell behandelt werden, auch wenn im Prototyp nur ein Teil seiner Funktionen umgesetzt wird.
+
+Die Evaluation erfolgt auf zwei Ebenen. Das Lifecycle-Konzept wird anhand eines domänenspezifischen Reifegradmodells bewertet, dessen Struktur sich an etablierten Process-Maturity-Ansätzen orientiert. Das Capability Maturity Model Integration (CMMI) dient dabei als methodische Grundlage für die Strukturierung der Reifegrade \parencite{cmmiMaturityLevels}. Die technische Evaluation betrachtet die im Proof of Concept implementierten Funktionen und ihre Testergebnisse. Da die Umsetzung als Proof of Concept erfolgt, sind keine abschließenden Aussagen über den langfristigen Produktivbetrieb möglich. Offene Fragen, beispielsweise zur Skalierbarkeit, zum Langzeitbetrieb und zur Übertragbarkeit auf weitere Cloud-Umgebungen, werden daher im Ausblick gesondert diskutiert.
+\begin{comment}
+      Zur Lösung des Problems werden bestehende Ansätze und Opensource Technologien analysiert und hinsichtlich ihrer Eignung für das VM-Image-Lifecycle-Management bewertet. Darauf aufbauend werden Anforderungen für einen durchgängigen Image-Lifecycle in OpenStack abgeleitet und ein Lifecycle-, Zustands- und Metadatenmodell entwickelt. Das Konzept wird anschließend iterativ prototypisch umgesetzt. 
+
+\end{comment}
+ 
+      \begin{comment}
+                  Zur Erreichung der intendierten Ergebnisse wird ein Ansatz nach dem Prinzip der Design Science Research Methodology (DSRM) verwendet. Dieser Ansatz eignet sich für praxisorientierte Problemstellungen der Informatik, bei denen eine technische Lösung in Form eines Artefakts entwickelt und anschließend evaluiert wird. \cite{hevner2004design,peffers2007dsrm} Peffers et al. gliedern den Forschungsprozess in die sechs Aktivitäten Problemidentifikation und Motivation, Definition der Lösungsziele, Design und Entwicklung, Demonstration, Evaluation sowie Kommunikation der Ergebnisse \cite{peffers2007dsrm}. Dabei kann der Entwicklungs- und Evaluationsprozess iterativ erfolgen.      
+      \end{comment}
+
+
+
+
+
+\begin{comment}
+      Zusätzlich kann der Prototyp anhand messbarer Kriterien wie Automatisierungsgrad, manuellen Prozessschritten, Durchlaufzeit und Traceability mit dem bestehenden Prozess verglichen werden. Dadurch wird bewertet, ob der entwickelte Ansatz die Automatisierung und Nachvollziehbarkeit des VM-Image-Lifecycles verbessert.
+\end{comment}
+
+
+\section{Vorläufige Gliederung}
+
+\begin{comment}
+      
+\begin{itemize}
+\item Gliederungsvorschlag (Kapitel und Abschnitte mit Stichworten für geplante Inhalte),
+      der die Ergebnisse Ihres Vorgehens als Lösung der Aufgabenstellung
+      (Problem, Ziel der Arbeit) nachvollziehbar und begründet darstellt.
+\end{comment}
+\begin{itemize}
+
+      \item Einleitung
+
+\begin{itemize}
+
+
+      \item Motivation 
+      \begin{itemize}
+      \item Bedeutung von VM-Images und regelmäßige Änderungen durch Sicherheitsupdates
+      \item Entstehung mehrerer Image-Versionen und Notwendigkeit eines kontrollierten Lifecycles, insbesondere in Unternehmensumgebungen
+      \item Relevanz von Reproduzierbarkeit und Nachvollziehbarkeit
+      \end{itemize}
+      \item Problemstellung
+      \begin{itemize}
+      \item Bestehende Lösungen decken häufig nur einzelne Lifecycle-Phasen ab
+      \item Defizite bei durchgängiger Versionierung und Nachvollziehbarkeit
+      \end{itemize}
+      \item Ziel der Arbeit
+      \begin{itemize}
+      \item Entwicklung eines durchgängigen Lifecycle-Modells sowie eines Versions-, Status- und Metadatenmodells
+      \item Prototypische Integration
+      \item Evaluation des entwickelten Ansatzes und des Prototyps
+      \end{itemize}
+      \item Forschungsfrage
+      \item Methodik
+      \begin{itemize}
+      \item Design Science Research als übergeordneter Ansatz mit ergänzenden Methoden wie Literaturrecherche, Anforderungsanalyse, Modellierung, Prototyping und Prozessreifegradmodell
+      \end{itemize}
+      \item Gegenstand und Abgrenzung der Arbeit
+      \item Aufbau der Arbeit
+\end{itemize}
+
+\item Grundlagen
+\begin{itemize}
+\item Cloud Computing und Infrastructure as a Service (IaaS)
+\item Das Konzept self-service in Cloud-Umgebungen
+\item Virtualisierung und VMs
+\item Images und Golden Images
+\item Azure-Umgebungen sowie deren Image- und Automatisierungsfunktionen
+\item Technische Komponenten für die Umsetzung (z. B. Automatisierungs- und Integrationswerkzeuge)
+
+\end{itemize}
+
+\item Stand der Forschung
+\begin{itemize}
+\item Welche Ansätze gibt es bereits für den automatisierten VM-Image-Lifecycle?
+\end{itemize}
+\item Stand der Technik
+\begin{itemize}
+\item Welche Tools werden bei diesen Ansätzen verwendet und sind sie relevant für diese Arbeit?
+\item Anbieter und Technologien für Teillösungen: Azure-native Image-Dienste, VMware sowie übergreifende Werkzeuge wie Packer und Ansible
+\end{itemize} 
+
+
+
+\item Konzeption und Entwurf
+\begin{itemize}
+      \item Anforderungsanalyse
+\begin{itemize}
+\item Funktionale und nicht-funktionale Anforderungen an einen automatisierten VM-Image-Lifecycle
+\end{itemize}
+\item Modellierung des Image-Lifecycles
+\begin{itemize}
+
+\item Konzeption: Z. B. mit Zustandsdiagrammen der Unified Modeling Language (UML) und Prozessmodellen der Business Process Model and Notation (BPMN)
+\end{itemize}
+\item Architekturentwurf
+\begin{itemize}
+\item Zuordnung von Technologien zu Lifecycle-Aufgaben und Abgrenzung nativer gegenüber plattformübergreifenden Lösungen
+\end{itemize}
+\item Validierungs- und Testkonzept
+\end{itemize}
+
+
+\item Umsetzung
+\begin{itemize}
+\item Prototypische Implementierung
+\item Erstellung eines Testplans
+\begin{itemize}
+\item Aufbau der Entwicklungs- und Testumgebung
+\item Implementierung des automatisierten Image-Builds und der Versionierung
+\item Implementierung der zentralen Lifecycle-Funktionen
+\end{itemize}
+\end{itemize}
+
+\item Evaluation
+\begin{itemize}
+\item Durchführung der Tests
+\item Anwendung der Evaluationskriterien
+\item Auswertung und Validierung
+\end{itemize}
+
+
+\item Zusammenfassung und Ausblick
+
+\end{itemize}
+
+
+\section{Vorläufiger Zeitplan}
+
+\begin{center}
+\begin{tabular}{|p{3.2cm}|p{11.9cm}|}
+\hline
+\textbf{Zeitraum} & \textbf{Ergebnis} \\
+\hline
+Woche 1--3 & Literaturrecherche, Forschungsfrage, Abgrenzung \\
+\hline
+Woche 4--6 & Ist-Analyse und Anforderungskatalog \\
+\hline
+Woche 7--9 & Lifecycle-, Metadaten- und Architekturmodell \\
+\hline
+Woche 10--14 & Prototypische Implementierung \\
+\hline
+Woche 15--17 & Tests und Evaluation \\
+\hline
+Woche 18--19 & Diskussion, Fazit und Überarbeitung \\
+\hline
+Woche 20 & Korrektur, Formatprüfung und Abgabe \\
+\hline
+\end{tabular}
+\end{center}
+
+
+\section{Ausgangsliteratur}
+
+
+
+\begin{comment}
+\begin{itemize}
+\item relevante Literaturquellen, hier im Exposé an den geeigneten Stellen referenziert
+\item Zitierweise gemäß der Mustervorlage für Abschlussarbeiten
+\end{itemize}
+\end{comment}
+      
+
+\printbibliography
+
+
+
+
+\section{Abschlussarbeit im Unternehmen}
+\begin{comment}
+      
+Bei Arbeiten, die in einer Firma/Behörde/Institution durchgeführt werden sollen,
+geben Sie bitte die dort betreuende Person an. Sie sollte idealerweise einen
+Abschluss in Informatik haben und die Erstellung der Arbeit inhaltlich mitbetreuen.
+\end{comment}
+
+
+Die Arbeit wird im Unternehmen Boehringer Ingelheim im Rahmen eines Projekts mit Schwerpunkt auf Azure durchgeführt. Die inhaltliche Betreuung der Arbeit erfolgt durch Thorsten Köhler, der das Projektteam leitet.
+
+\end{document}
+

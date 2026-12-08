@@ -1,0 +1,507 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{cmmiMaturityLevels}{online}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=5e472f9416b7dcff579a0399fd9586ed}{%
+           family={{CMMI Institute}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {ISACA}%
+      }
+      \strng{namehash}{5e472f9416b7dcff579a0399fd9586ed}
+      \strng{fullhash}{5e472f9416b7dcff579a0399fd9586ed}
+      \strng{bibnamehash}{5e472f9416b7dcff579a0399fd9586ed}
+      \strng{authorbibnamehash}{5e472f9416b7dcff579a0399fd9586ed}
+      \strng{authornamehash}{5e472f9416b7dcff579a0399fd9586ed}
+      \strng{authorfullhash}{5e472f9416b7dcff579a0399fd9586ed}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{CMMI Levels of Capability and Performance}
+      \field{urlday}{11}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://cmmiinstitute.com/learning/appraisals/levels
+      \endverb
+      \verb{url}
+      \verb https://cmmiinstitute.com/learning/appraisals/levels
+      \endverb
+    \endentry
+    \entry{euOpenSourceStrategy2026}{online}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=a1b813a6e85874b4c945aec2cdbea74c}{%
+           family={{European Commission}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {European Commission}%
+      }
+      \strng{namehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{fullhash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{bibnamehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authorbibnamehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authornamehash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \strng{authorfullhash}{a1b813a6e85874b4c945aec2cdbea74c}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{EU Open Source Strategy}
+      \field{urlday}{11}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://digital-strategy.ec.europa.eu/en/factpages/eu-open-source-strategy
+      \endverb
+      \verb{url}
+      \verb https://digital-strategy.ec.europa.eu/en/factpages/eu-open-source-strategy
+      \endverb
+    \endentry
+    \entry{hashicorp2025imagemanagement}{report}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=1129ea7ef173c0128f37020fea647cec}{%
+           family={{HashiCorp}},
+           familyi={H\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {HashiCorp, an IBM Company}%
+      }
+      \strng{namehash}{1129ea7ef173c0128f37020fea647cec}
+      \strng{fullhash}{1129ea7ef173c0128f37020fea647cec}
+      \strng{bibnamehash}{1129ea7ef173c0128f37020fea647cec}
+      \strng{authorbibnamehash}{1129ea7ef173c0128f37020fea647cec}
+      \strng{authornamehash}{1129ea7ef173c0128f37020fea647cec}
+      \strng{authorfullhash}{1129ea7ef173c0128f37020fea647cec}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{subtitle}{Understand the Benefits of Infrastructure Lifecycle Management at the Image Level}
+      \field{title}{Do Cloud Right: Image Management}
+      \field{type}{White Paper}
+      \field{urlday}{10}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.datocms-assets.com/2885/1754417634-whitepaper-do-cloud-right-image-management.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.datocms-assets.com/2885/1754417634-whitepaper-do-cloud-right-image-management.pdf
+      \endverb
+    \endentry
+    \entry{hevner2004design}{article}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=e054261c7f1739e1ba1db0a45e385c1b}{%
+           family={Hevner},
+           familyi={H\bibinitperiod},
+           given={Alan\bibnamedelima R.},
+           giveni={A\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5aec260b5b1381edc4b8ff6755f2d543}{%
+           family={March},
+           familyi={M\bibinitperiod},
+           given={Salvatore\bibnamedelima T.},
+           giveni={S\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c518c214dc9e77148493e9ea47f505ab}{%
+           family={Park},
+           familyi={P\bibinitperiod},
+           given={Jinsoo},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=65565df90d4793da7a2f20e5e1b07345}{%
+           family={Ram},
+           familyi={R\bibinitperiod},
+           given={Sudha},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{77b3350005135e016e7a83431f326d8f}
+      \strng{fullhash}{b163bef761d9a2c79a3d232595321775}
+      \strng{bibnamehash}{b163bef761d9a2c79a3d232595321775}
+      \strng{authorbibnamehash}{b163bef761d9a2c79a3d232595321775}
+      \strng{authornamehash}{77b3350005135e016e7a83431f326d8f}
+      \strng{authorfullhash}{b163bef761d9a2c79a3d232595321775}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{MIS Quarterly}
+      \field{number}{1}
+      \field{title}{Design Science in Information Systems Research}
+      \field{volume}{28}
+      \field{year}{2004}
+      \field{pages}{75\bibrangedash 105}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.2307/25148625
+      \endverb
+    \endentry
+    \entry{jenkins_pipeline}{online}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=02a38d66196ea8b07ce61d8ab979e6c4}{%
+           family={{Jenkins Project}},
+           familyi={J\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {Jenkins}%
+      }
+      \strng{namehash}{02a38d66196ea8b07ce61d8ab979e6c4}
+      \strng{fullhash}{02a38d66196ea8b07ce61d8ab979e6c4}
+      \strng{bibnamehash}{02a38d66196ea8b07ce61d8ab979e6c4}
+      \strng{authorbibnamehash}{02a38d66196ea8b07ce61d8ab979e6c4}
+      \strng{authornamehash}{02a38d66196ea8b07ce61d8ab979e6c4}
+      \strng{authorfullhash}{02a38d66196ea8b07ce61d8ab979e6c4}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{url}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Jenkins Pipeline}
+      \field{urlday}{9}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.jenkins.io/doc/book/pipeline/
+      \endverb
+      \verb{url}
+      \verb https://www.jenkins.io/doc/book/pipeline/
+      \endverb
+    \endentry
+    \entry{kouakou2026hpcm}{inproceedings}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=8cbbf51949590cce6eb22bc59da2fd4e}{%
+           family={Kouakou},
+           familyi={K\bibinitperiod},
+           given={José\bibnamedelima Ricardo},
+           giveni={J\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bbe03deed09cf9e1e472ad25dd0d89a1}{%
+           family={Merouze},
+           familyi={M\bibinitperiod},
+           given={Camille},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=44e96868c2268aad0970e6d86157cfec}{%
+           family={Andrieu},
+           familyi={A\bibinitperiod},
+           given={Carla},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0310fb35156cd8ff0ab01b87a6739c48}{%
+           family={Castaings},
+           familyi={C\bibinitperiod},
+           given={Jérôme},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1957eb0422b442412b9b77552db945f5}{%
+           family={Charpentier},
+           familyi={C\bibinitperiod},
+           given={Johanne},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=90d50d7c12b763c891b295e801c11ea3}{%
+           family={Berkane},
+           familyi={B\bibinitperiod},
+           given={Mayssara},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {Nice, France}%
+      }
+      \list{publisher}{1}{%
+        {ACM}%
+      }
+      \strng{namehash}{b1e83e7c3a56e5f8618a84d0bec024db}
+      \strng{fullhash}{1a6e9afcade8f5ae55513b20d9441377}
+      \strng{bibnamehash}{1a6e9afcade8f5ae55513b20d9441377}
+      \strng{authorbibnamehash}{1a6e9afcade8f5ae55513b20d9441377}
+      \strng{authornamehash}{b1e83e7c3a56e5f8618a84d0bec024db}
+      \strng{authorfullhash}{1a6e9afcade8f5ae55513b20d9441377}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the Cray User Group (CUG 2026)}
+      \field{isbn}{979-8-4007-2263-9/26/04}
+      \field{title}{Automating HPCM Image Lifecycle Management: A CI/CD Approach for Upgrade Preparation in an HPC Cluster Using Ansible and GitLab}
+      \field{year}{2026}
+      \field{pages}{1\bibrangedash 8}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1145/3837730.3837754
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.1145/3837730.3837754
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.1145/3837730.3837754
+      \endverb
+    \endentry
+    \entry{mell2011cloud}{report}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=eac098e5805fbc204d757a7083c69ac6}{%
+           family={Mell},
+           familyi={M\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f32f3f75de51838401f618755c8a6620}{%
+           family={Grance},
+           familyi={G\bibinitperiod},
+           given={Timothy},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{2}{%
+        {National Institute of Standards}%
+        {Technology}%
+      }
+      \strng{namehash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{fullhash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{bibnamehash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{authorbibnamehash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{authornamehash}{d1f558bbc290d0967925307c14bc2d83}
+      \strng{authorfullhash}{d1f558bbc290d0967925307c14bc2d83}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{800-145}
+      \field{title}{The NIST Definition of Cloud Computing}
+      \field{type}{NIST Special Publication}
+      \field{year}{2011}
+      \verb{doi}
+      \verb 10.6028/NIST.SP.800-145
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.6028/NIST.SP.800-145
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.6028/NIST.SP.800-145
+      \endverb
+    \endentry
+    \entry{oecdCloudCompetition2025}{report}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=bdbed435a416a918aa494017fda4c7fb}{%
+           family={{OECD}},
+           familyi={O\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {OECD Competition Committee}%
+      }
+      \strng{namehash}{bdbed435a416a918aa494017fda4c7fb}
+      \strng{fullhash}{bdbed435a416a918aa494017fda4c7fb}
+      \strng{bibnamehash}{bdbed435a416a918aa494017fda4c7fb}
+      \strng{authorbibnamehash}{bdbed435a416a918aa494017fda4c7fb}
+      \strng{authornamehash}{bdbed435a416a918aa494017fda4c7fb}
+      \strng{authorfullhash}{bdbed435a416a918aa494017fda4c7fb}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{DAF/COMP(2025)8}
+      \field{title}{Competition in the Provision of Cloud Computing Services}
+      \field{urlday}{11}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://one.oecd.org/document/DAF/COMP%282025%298/en/pdf
+      \endverb
+      \verb{url}
+      \verb https://one.oecd.org/document/DAF/COMP%282025%298/en/pdf
+      \endverb
+    \endentry
+    \entry{peffers2007dsrm}{article}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=3127efe8cdd4557b7228a8724f568529}{%
+           family={Peffers},
+           familyi={P\bibinitperiod},
+           given={Ken},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8b17b21a3e4c61d1302f46cba38c6e50}{%
+           family={Tuunanen},
+           familyi={T\bibinitperiod},
+           given={Tuure},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=33ad207ea3031c6d744a31f5bc43c547}{%
+           family={Rothenberger},
+           familyi={R\bibinitperiod},
+           given={Marcus\bibnamedelima A.},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=edf3e165ce4429b30d49e353a7d1417a}{%
+           family={Chatterjee},
+           familyi={C\bibinitperiod},
+           given={Samir},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4ccaed1d47a4875e5f027cdf2d20bbca}
+      \strng{fullhash}{0d82c455b50c2b184d97697dac2e8660}
+      \strng{bibnamehash}{0d82c455b50c2b184d97697dac2e8660}
+      \strng{authorbibnamehash}{0d82c455b50c2b184d97697dac2e8660}
+      \strng{authornamehash}{4ccaed1d47a4875e5f027cdf2d20bbca}
+      \strng{authorfullhash}{0d82c455b50c2b184d97697dac2e8660}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Management Information Systems}
+      \field{number}{3}
+      \field{title}{A Design Science Research Methodology for Information Systems Research}
+      \field{volume}{24}
+      \field{year}{2007}
+      \field{pages}{45\bibrangedash 77}
+      \range{pages}{33}
+      \verb{doi}
+      \verb 10.2753/MIS0742-1222240302
+      \endverb
+    \endentry
+    \entry{cncf_cloud_native_2024}{report}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=0e31e38f4ca4082da53bcf84e409f402}{%
+           family={Silverthorne},
+           familyi={S\bibinitperiod},
+           given={Valerie},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8a7352351d7cf009fc77c12c99a7c826}{%
+           family={Hendrick},
+           familyi={H\bibinitperiod},
+           given={Stephen},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{2}{%
+        {Cloud Native Computing Foundation}%
+        {The Linux Foundation}%
+      }
+      \strng{namehash}{8329b0db884a3c2928d830b51e92c47b}
+      \strng{fullhash}{8329b0db884a3c2928d830b51e92c47b}
+      \strng{bibnamehash}{8329b0db884a3c2928d830b51e92c47b}
+      \strng{authorbibnamehash}{8329b0db884a3c2928d830b51e92c47b}
+      \strng{authornamehash}{8329b0db884a3c2928d830b51e92c47b}
+      \strng{authorfullhash}{8329b0db884a3c2928d830b51e92c47b}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{3}
+      \field{title}{Cloud Native 2024: Approaching a Decade of Code, Cloud, and Change}
+      \field{urlday}{7}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.cncf.io/wp-content/uploads/2025/04/cncf_annual_survey24_031225a.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.cncf.io/wp-content/uploads/2025/04/cncf_annual_survey24_031225a.pdf
+      \endverb
+    \endentry
+    \entry{souppaya2011virtualization}{report}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=ffbf3d2da7973bafe66533b2afd05546}{%
+           family={Souppaya},
+           familyi={S\bibinitperiod},
+           given={Murugiah},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6ea98e3682d33480471e822adaacdc41}{%
+           family={Scarfone},
+           familyi={S\bibinitperiod},
+           given={Karen},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=20339076a46a7815881ab552eb232220}{%
+           family={Hoffman},
+           familyi={H\bibinitperiod},
+           given={Paul},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{2}{%
+        {National Institute of Standards}%
+        {Technology}%
+      }
+      \strng{namehash}{57ae88dabf50305a3f22a10505be2641}
+      \strng{fullhash}{57ae88dabf50305a3f22a10505be2641}
+      \strng{bibnamehash}{57ae88dabf50305a3f22a10505be2641}
+      \strng{authorbibnamehash}{57ae88dabf50305a3f22a10505be2641}
+      \strng{authornamehash}{57ae88dabf50305a3f22a10505be2641}
+      \strng{authorfullhash}{57ae88dabf50305a3f22a10505be2641}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{800-125}
+      \field{title}{Guide to Security for Full Virtualization Technologies}
+      \field{type}{NIST Special Publication}
+      \field{year}{2011}
+      \verb{urlraw}
+      \verb https://www.nist.gov/publications/guide-security-full-virtualization-technologies
+      \endverb
+      \verb{url}
+      \verb https://www.nist.gov/publications/guide-security-full-virtualization-technologies
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
