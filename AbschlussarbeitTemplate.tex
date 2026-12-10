@@ -1,0 +1,38 @@
+\documentclass[12pt,paper=a4,ngerman]{scrbook}
+
+\title{Titel der Abschlussarbeit}
+\subtitle{gegebenenfalls auch Untertitel}
+\author{Vorname Nachname\\\normalsize Matr.-Nr. 1234567}
+\date{\large\monthname~\the\year}
+
+\usepackage[utf8]{inputenc} % Eingabekodierung utf8
+\usepackage[T1]{fontenc}    % Fontkodierung T1 z.B. auch für Trennung von Wörtern mit Umlauten
+\usepackage{lmodern}         % verbesserte Version der Standardschrift cm
+\usepackage[babel]{microtype} % Feintuning der Abstände
+\usepackage[ngerman]{babel}  % für Texte auf Deutsch
+\usepackage{geometry} % Seitengeometrie
+\usepackage{datetime} % Datum
+\usepackage{graphicx} % Abbildungen (pdf, jpg, png, ...) mit \includegraphics
+\usepackage{color}
+\usepackage{hyperref} % automatische interne Hyperlinks, direkt vor cleveref
+\usepackage{cleveref} % Referenzen mit \cref und \crefpage, immer als letztes Package
+\definecolor{dark-red}{rgb}{.5,0,0}  % selbst definiertes dunkles Rot usw. für Links
+\definecolor{dark-green}{rgb}{0,.5,0}%
+\definecolor{dark-blue}{rgb}{0,0,.5} %
+\hypersetup{colorlinks=true,linkcolor=dark-red,citecolor=dark-green,urlcolor=dark-blue,breaklinks}
+
+\begin{document}
+\titlehead{FernUniversität in Hagen\\
+    Fakultät für Mathematik und Informatik\\
+    Lehrstuhl für Kooperative Systeme}
+\publishers{\normalsize ggfs. Betreuer/Prüfer}
+\subject{\large Abschlussarbeit im Studiengang\\xyz Informatik}
+\maketitle
+\tableofcontents
+
+\chapter{Einleitung}
+\label{einl}
+
+Siehe \cref{einl} auf \cpageref{einl}.% Beispiel für Referenzen mit cleveref
+
+\end{document}
